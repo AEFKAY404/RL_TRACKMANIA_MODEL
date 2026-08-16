@@ -1,0 +1,57 @@
+{
+  "network": {
+    "host": "0.0.0.0",
+    "port": 6000,
+    "socket_timeout_seconds": 2.0,
+    "reset_timeout_seconds": 15.0,
+    "protocol_version": 2,
+    "environment_recovery_timeout_seconds": 300.0
+  },
+  "environment": {
+    "width": 160,
+    "height": 90,
+    "frame_stack": 4,
+    "max_episode_seconds": 30.0,
+    "expected_hz": 20.0
+  },
+  "reward": {
+    "motion_scale": 1.0,
+    "motion_normalizer": 2.0,
+    "coherence_weight": 0.5,
+    "chaos_penalty_weight": 0.25,
+    "alive_bonus": 0.002,
+    "stuck_penalty": -1.0,
+    "stuck_duration_seconds": 2.5,
+    "stuck_motion_threshold": 0.08,
+    "stuck_grace_seconds": 3.0,
+    "stuck_throttle_threshold": 0.5,
+    "stuck_brake_threshold": 0.1,
+    "flow_downsample_width": 80,
+    "flow_downsample_height": 45
+  },
+  "model": {
+    "conv_channels": [16, 32, 32],
+    "features_dim": 256
+  },
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 512,
+    "batch_size": 512,
+    "n_epochs": 1,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "training": {
+    "total_timesteps": 100000,
+    "checkpoint_every_steps": 10000,
+    "periodic_checkpoint_frequency": 5000,
+    "best_window_episodes": 10,
+    "seed": 42,
+    "checkpoint_dir": "checkpoints",
+    "metrics_dir": "metrics"
+  }
+}
